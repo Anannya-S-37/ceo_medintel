@@ -1,0 +1,6 @@
+airflow/data/
+airflow/logs/
+airflow/dags/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

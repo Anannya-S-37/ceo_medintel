@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedIntel CEO Profit Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="content">
+        <header class="medintel-header" id="overview">
+          <div class="brand-block">
+            <div class="brand-mark">M</div>
+            <div>
+              <p class="eyebrow">MedIntel</p>
+              <h1>MedIntel</h1>
+              <span>CEO Intelligence Platform for profit, branches, capital decisions, and executive risk.</span>
+            </div>
+          </div>
+          <div class="period">
+            <label for="branchSelect">CEO branch view</label>
+            <select id="branchSelect" aria-label="Select hospital branch"></select>
+          </div>
+        </header>
+
+        <section class="top-nav" aria-label="Command center quick navigation">
+          <a class="active" href="#overview">Command</a>
+          <a href="#branches">Branches</a>
+          <a href="#departments">Departments</a>
+          <a href="#profit">Profit</a>
+          <a href="#assets">Assets</a>
+          <a href="#risk">Risk</a>
+          <a href="#growth">Growth</a>
+        </section>
+
+        <section class="hero-grid" aria-label="Executive KPIs">
+          <article class="kpi highlight">
+            <span>Total revenue</span>
+            <strong id="totalRevenue">--</strong>
+            <small><b id="ambulanceRevenue">--</b> ambulance revenue included</small>
+          </article>
+          <article class="kpi">
+            <span>Net profit</span>
+            <strong id="netProfit">--</strong>
+            <small id="profitDelta">--</small>
+          </article>
+          <article class="kpi">
+            <span>Hospital satisfaction</span>
+            <strong id="hospitalSatisfaction">--</strong>
+            <small>Patient experience score</small>
+          </article>
+          <article class="kpi warning">
+            <span>Revenue at risk</span>
+            <strong id="riskValue">--</strong>
+            <small>Insurance delays + asset downtime</small>
+          </article>
+        </section>
+
+        <section class="panel" id="branches">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Multi-Branch Network</p>
+              <h3>Hospital branch performance</h3>
+            </div>
+            <span class="badge">4 branches max</span>
+          </div>
+          <div class="branch-grid" id="branchGrid"></div>
+        </section>
+
+        <section class="layout-two">
+          <article class="panel wide" id="profit">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">12 Month Trend</p>
+                <h3>Revenue, Cost, Profit</h3>
+              </div>
+              <span class="badge">Forecast included</span>
+            </div>
+            <canvas id="trendChart" height="260" aria-label="Financial trend chart"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Strategic Signal</p>
+                <h3>Next quarter forecast</h3>
+              </div>
+            </div>
+            <div class="forecast-ring">
+              <div>
+                <strong id="forecastRevenue">--</strong>
+                <span>Projected revenue</span>
+              </div>
+            </div>
+            <div class="mini-list">
+              <p><b>Best case</b><span id="bestCase">--</span></p>
+              <p><b>Base case</b><span id="baseCase">--</span></p>
+              <p><b>Risk case</b><span id="riskCase">--</span></p>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="departments">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Department Business Units</p>
+              <h3>Profitability heatmap</h3>
+            </div>
+            <span class="badge">Green = invest, red = intervene</span>
+          </div>
+          <div class="department-grid" id="departmentGrid"></div>
+        </section>
+
+        <section class="panel department-detail" id="departmentDetail" aria-live="polite">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Department Dashboard</p>
+              <h3 id="detailTitle">Select a department</h3>
+            </div>
+            <span class="badge" id="detailStatus">Click any department box</span>
+          </div>
+          <div id="departmentDashboard" class="detail-empty">
+            Select a department from the heatmap to view CEO-level financial, patient, doctor, equipment, and daily operating metrics.
+          </div>
+        </section>
+
+        <section class="layout-two">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Asset Intelligence</p>
+                <h3>Equipment ROI</h3>
+              </div>
+            </div>
+            <div class="asset-list" id="assetList"></div>
+          </article>
+
+          <article class="panel" id="actions">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">AI CEO Co-Pilot</p>
+                <h3>Actions to take today</h3>
+              </div>
+            </div>
+            <div class="insights" id="insights"></div>
+          </article>
+        </section>
+
+        <section class="layout-two" id="risk">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Regulatory & Risk Log</p>
+                <h3>Audits, litigation, compliance</h3>
+              </div>
+              <span class="badge">Board visibility</span>
+            </div>
+            <div class="risk-list" id="riskList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">CEO Threshold Alerts</p>
+                <h3>What is going wrong</h3>
+              </div>
+            </div>
+            <div class="alerts" id="thresholdAlerts"></div>
+          </article>
+        </section>
+
+        <section class="layout-two" id="growth">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">New Initiative Tracker</p>
+                <h3>Capital projects and launches</h3>
+              </div>
+            </div>
+            <div class="initiative-list" id="initiativeList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Market Share</p>
+                <h3>Service line position</h3>
+              </div>
+            </div>
+            <div class="market-list" id="marketList"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
